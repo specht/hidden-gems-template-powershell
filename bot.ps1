@@ -7,9 +7,11 @@ while ($line = [Console]::In.ReadLine()) {
     $w = $data.config.width
     $h = $data.config.height
     [Console]::Error.WriteLine("Random walker (PowerShell) launching on a ${w}x${h} map")
+    [Console]::Error.Flush()
     $first = $false
   }
   $moves = @("N","S","E","W")
   $idx = $rng.Next(0,4)
-  Write-Output $moves[$idx]
+  [Console]::Out.WriteLine($moves[$idx])
+  [Console]::Out.Flush()
 }
